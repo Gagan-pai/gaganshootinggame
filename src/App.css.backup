@@ -1,0 +1,587 @@
+﻿* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  background: #14251d;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.game-container {
+  min-height: 100vh;
+  padding: 22px 15px;
+  text-align: center;
+}
+
+.game-container h1 {
+  color: #f5d76e;
+  font-size: clamp(25px, 5vw, 40px);
+  letter-spacing: 3px;
+}
+
+.subtitle {
+  margin-top: 8px;
+  font-size: 17px;
+}
+
+.game-info {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(12px, 5vw, 45px);
+  margin: 20px 0;
+  color: #f5d76e;
+  font-weight: bold;
+  font-size: clamp(13px, 3vw, 18px);
+}
+
+.scene-container {
+  position: relative;
+  width: min(100%, 1000px);
+  height: min(65vh, 560px);
+  min-height: 330px;
+  margin: auto;
+  overflow: hidden;
+  border: 4px solid #d9c18b;
+  border-radius: 15px;
+  background: #87c9ee;
+  touch-action: none;
+}
+
+.scene-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 28px;
+  font-weight: bold;
+  text-shadow: 0 1px 4px black;
+  pointer-events: none;
+}
+
+.muzzle-flash {
+  position: absolute;
+  right: 16%;
+  bottom: 16%;
+  color: #ffe36a;
+  font-size: 45px;
+  pointer-events: none;
+}
+
+.level {
+  color: #f5d76e;
+  font-weight: bold;
+  margin-top: 16px;
+}
+
+.mobile-controls {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.fire-button {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 4px solid #fff0ae;
+  background: #e34b37;
+  color: white;
+  font-size: 20px;
+  font-weight: 900;
+  box-shadow: 0 5px 0 #922b21;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.fire-button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #922b21;
+}
+
+.fire-button:disabled {
+  opacity: 0.45;
+}
+
+.game-button {
+  margin-top: 15px;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 10px;
+  background: #f5d76e;
+  color: #182b25;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .game-container {
+    padding: 16px 10px;
+  }
+
+  .scene-container {
+    height: 58vh;
+    min-height: 350px;
+    border-width: 3px;
+  }
+
+  .game-info {
+    margin: 15px 0;
+  }
+
+  .fire-button {
+    width: 82px;
+    height: 82px;
+  }
+}
+.crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 30px;
+  font-weight: bold;
+  text-shadow: 0 1px 5px black;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.scene-container {
+  touch-action: none;
+  overflow: hidden;
+}
+
+.scene-container canvas {
+  touch-action: none;
+}
+/* High-contrast forest targets */
+.scene-container {
+  background: #a8d9ed;
+}
+
+.scene-container canvas {
+  display: block;
+}
+
+.crosshair {
+  color: #ffeb70;
+  font-size: 32px;
+  text-shadow: 0 0 4px #000, 0 0 8px #000;
+}
+/* Landscape shooting layout */
+@media (orientation: landscape) and (max-width: 950px) {
+  .game-container {
+    height: 100dvh;
+    min-height: 0;
+    padding: 5px 12px;
+    overflow: hidden;
+  }
+
+  .game-container h1 {
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+
+  .subtitle {
+    display: none;
+  }
+
+  .game-info {
+    margin: 5px 0;
+    font-size: 13px;
+    gap: 25px;
+  }
+
+  .scene-container {
+    width: 100%;
+    height: calc(100dvh - 100px);
+    min-height: 0;
+    border-radius: 8px;
+  }
+
+  .level {
+    margin-top: 5px;
+    font-size: 12px;
+  }
+}
+
+/* Transparent touch area over the 3D gun */
+.gun-trigger {
+  position: absolute;
+  z-index: 20;
+  left: 2%;
+  bottom: 2%;
+  width: 30%;
+  height: 40%;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gun-trigger:active {
+  background: rgba(255, 210, 80, 0.12);
+}
+
+/* Show rotation instruction in portrait mode on phones */
+.rotate-message {
+  display: none;
+}
+
+@media (orientation: portrait) and (max-width: 700px) {
+  .rotate-message {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #14251d;
+    color: #f5d76e;
+    font-size: 22px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+  }
+}
+.crosshair {
+  left: 50%;
+  top: 62%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.game-container {
+  position: relative;
+}
+
+.gun-trigger {
+  position: absolute;
+  z-index: 30;
+  left: 2%;
+  bottom: 12%;
+  width: 30%;
+  height: 35%;
+  background: transparent;
+  border: none;
+  touch-action: manipulation;
+}
+.rotate-message {
+  display: none !important;
+}
+
+/* Compact game information in upper-right corner */
+.scene-container {
+  position: relative;
+}
+
+.game-hud {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 7px 10px;
+  background: rgba(10, 25, 18, 0.65);
+  color: #ffe17a;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  pointer-events: none;
+}
+
+
+/* Bottle Break 3D loading screen */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center, #244d37, #071b13 75%);
+  color: white;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.loading-content {
+  width: min(90%, 420px);
+  animation: loadingAppear 0.8s ease;
+}
+
+.loading-icon {
+  font-size: 65px;
+  margin-bottom: 15px;
+  animation: bottleFloat 1.5s ease-in-out infinite;
+}
+
+.loading-content h1 {
+  color: #ffdf75;
+  font-size: clamp(27px, 6vw, 42px);
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+.loading-content h1 span {
+  color: #35e0b2;
+}
+
+.loading-tagline {
+  color: #d5e8dc;
+  letter-spacing: 4px;
+  font-size: 13px;
+  margin: 15px 0 35px;
+}
+
+.loading-track {
+  width: 85%;
+  height: 7px;
+  background: #365344;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: auto;
+}
+
+.loading-progress {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #22bd91, #ffe17a);
+  border-radius: 20px;
+  animation: loadingProgress 3s linear forwards;
+}
+
+.loading-text {
+  color: #ffe17a;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 13px;
+}
+
+.developer-credit {
+  color: #9db9a7;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 55px;
+  margin-bottom: 7px;
+}
+
+.loading-content h2 {
+  color: #ffffff;
+  font-size: 15px;
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+@keyframes loadingProgress {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes bottleFloat {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-12px) rotate(5deg); }
+}
+
+@keyframes loadingAppear {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+
+.level-cleared-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  background: rgba(8, 28, 19, 0.88);
+  text-align: center;
+}
+
+.level-cleared-overlay h2 {
+  color: #ffe17a;
+  font-size: clamp(20px, 4vw, 27px);
+  margin: 0;
+}
+
+.level-cleared-overlay .game-button {
+  min-width: 245px;
+  padding: 18px 30px;
+  font-size: 23px;
+}
+
+
+/* Portrait mobile gameplay */
+@media (orientation: portrait) {
+  html, body, #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .game-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .scene-container {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .scene-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    touch-action: none;
+  }
+
+  .game-hud {
+    top: 10px;
+    right: 8px;
+    font-size: 10px;
+  }
+
+  .gun-trigger {
+    position: fixed !important;
+    z-index: 30;
+    left: 8px !important;
+    bottom: 12px !important;
+    width: 115px !important;
+    height: 125px !important;
+    background: transparent !important;
+    border: none !important;
+    touch-action: manipulation;
+  }
+
+  .level {
+    margin: 5px;
+    font-size: 13px;
+  }
+}
+
+
+/* Small speaker button - top right */
+.music-toggle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  left: auto;
+  z-index: 50;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 225, 122, 0.5);
+  border-radius: 50%;
+  background: rgba(10, 30, 20, 0.8);
+  color: #ffe17a;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.game-hud {
+  top: 50px;
+}
+
+
+/* Force music speaker to remain visible above gameplay */
+.music-toggle {
+  position: fixed !important;
+  top: 12px !important;
+  right: 12px !important;
+  left: auto !important;
+  bottom: auto !important;
+  z-index: 99999 !important;
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  padding: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid #ffe17a !important;
+  border-radius: 50% !important;
+  background: #173426 !important;
+  color: white !important;
+  font-size: 17px !important;
+  pointer-events: auto !important;
+}
+
+
+/* Music speaker button */
+.music-toggle {
+  position: absolute !important;
+  top: 12px !important;
+  right: 12px !important;
+  left: auto !important;
+  bottom: auto !important;
+  z-index: 100 !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid #ffe17a !important;
+  border-radius: 50% !important;
+  background: rgba(15, 40, 28, 0.95) !important;
+  color: white !important;
+  font-size: 15px !important;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.scene-container {
+  position: relative;
+}
+
